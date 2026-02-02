@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Get Student</title>
+    <style>
+        body { margin:0; background:#0B2406; font-family:'Segoe UI'; color:#E5CA1C; text-align:center; }
+        h1 { font-size:48px; margin-top:60px; }
+        .form-container { margin-top:60px; }
+        input { padding:12px; width:300px; border-radius:10px; border:none; font-size:16px; }
+        button { background:#E5CA1C; color:#0B2406; padding:15px 40px; font-size:18px; font-weight:bold; border:none; border-radius:30px; cursor:pointer; margin-top:20px; }
+        button:hover { transform:scale(1.08); }
+        #result { margin-top:40px; font-size:20px; }
+    </style>
+</head>
+<body>
+
+<h1>Get Student</h1>
+
+<div class="form-container">
+    <input id="id" placeholder="Student ID"><br>
+    <button onclick="getStudent()">Search Student</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+    const baseUrl = "http://localhost:8080/students";
+
+    function getStudent(){
+        const id = document.getElementById("id").value;
+
+        fetch(`${baseUrl}/${id}`)
+        .then(res=>res.json())
+        .then(data=>{
+            document.getElementById("result").innerHTML =
+            `Name: ${data.firstName} ${data.lastName}<br>
+             Email: ${data.email}<br>
+             Course: ${data.course}`;
+        })
+        .catch(()=>alert("Student Not Found"));
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Operations</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #0B2406;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #E5CA1C;
+            text-align: center;
+        }
+
+        .heading {
+            font-size: 70px;
+            font-weight: bold;
+            margin-top: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 250px);
+            gap: 40px;
+            justify-content: center;
+            margin-top: 80px;
+        }
+
+        .btn {
+            background-color: #E5CA1C;
+            color: #0B2406;
+            padding: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 class="heading">Student Operations</h1>
+
+<div class="grid">
+    <a href="add.html"><button class="btn">Add Student</button></a>
+    <a href="update.html"><button class="btn">Update Student</button></a>
+    <a href="delete.html"><button class="btn">Delete Student</button></a>
+    <a href="get.html"><button class="btn">Get Student</button></a>
+</div>
+
+</body>
+</html>

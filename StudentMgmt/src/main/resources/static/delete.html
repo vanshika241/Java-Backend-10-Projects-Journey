@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Delete Student</title>
+    <style>
+        body { margin:0; background:#0B2406; font-family:'Segoe UI'; color:#E5CA1C; text-align:center; }
+        h1 { font-size:48px; margin-top:60px; }
+        .form-container { margin-top:80px; }
+        input { display:block; margin:20px auto; padding:12px; width:300px; border-radius:10px; border:none; font-size:16px; }
+        button { background:#E5CA1C; color:#0B2406; padding:15px 40px; font-size:18px; font-weight:bold; border:none; border-radius:30px; cursor:pointer; }
+        button:hover { transform:scale(1.08); }
+    </style>
+</head>
+<body>
+
+<h1>Delete Student</h1>
+
+<div class="form-container">
+    <input id="id" placeholder="Student ID">
+    <button onclick="deleteStudent()">Delete Student</button>
+</div>
+
+<script>
+    const baseUrl = "http://localhost:8080/students";
+
+    function deleteStudent(){
+        const id = document.getElementById("id").value;
+
+        fetch(`${baseUrl}/${id}`,{
+            method:"DELETE"
+        })
+        .then(()=>alert("Student Deleted Successfully"));
+    }
+</script>
+
+</body>
+</html>
